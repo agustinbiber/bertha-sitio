@@ -154,10 +154,6 @@
     },
     {
      "nombre": "Café tonic",
-     "precio": 200
-    },
-    {
-     "nombre": "Café tonic",
      "precio": 210
     },
     {
@@ -183,7 +179,7 @@
     },
     {
      "nombre": "Ensalada guarnición",
-     "precio": 250
+     "precio": 150
     },
     {
      "nombre": "Tabla picada 5 personas",
@@ -196,10 +192,6 @@
     {
      "nombre": "Tortilla de papa porción",
      "precio": 275
-    },
-    {
-     "nombre": "Tortilla grande 2 kilos",
-     "precio": 250
     }
    ]
   },
@@ -518,14 +510,6 @@
      "precio": 90
     },
     {
-     "nombre": "Tónica light paso de los toros 600 ml",
-     "precio": 110
-    },
-    {
-     "nombre": "Tónica paso de los toros 600 ml",
-     "precio": 110
-    },
-    {
      "nombre": "Vermouth amado",
      "precio": 560
     }
@@ -702,5 +686,5 @@
    ]
   }
  ],
- "actualizado": "2026-10-15T00:06"
+ "actualizado": "2026-11-17T10:08"
 }
