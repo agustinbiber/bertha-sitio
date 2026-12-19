@@ -34,3 +34,8 @@ Dominio (pendiente):
 - Número de WhatsApp para mayoristas (hoy el botón abre un mensaje por Instagram).
 - Domingos: confirmar si abren (hoy el cartel dice "Cerrado" los domingos).
 - Más fotos (local, café, buns).
+
+## Marca (desde 19/12/2026)
+
+Logo «Bertha · Pan y Café»: `img/logo.svg` (fondo claro), `img/logo-claro.svg` (fondo oscuro) y `img/taza.svg` (solo la taza, para portada, encabezado e íconos).
+Colores: marrón `#46190A`, trigo `#D1AC7C`, crema `#F7F1E7`. En `estilos.css` las variables conservan los nombres viejos (`--oliva-osc` = marrón, `--salvia` = crema).
