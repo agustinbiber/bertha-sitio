@@ -61,12 +61,12 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<p class="saludo" id="saludo" hidden><strong>¡Feliz Día del Panadero!</strong> <span>Hoy descansamos para celebrar a quienes hacen el pan todos los días. Volvemos el lunes a las 8.</span></p>
+<p class="saludo" id="saludo" hidden><strong>Hoy cerramos a las 18 h.</strong> <span>Nos juntamos a festejar el fin de año con todo el equipo de Bertha. ¡Gracias por acompañarnos!</span></p>
 <script>
 // Saludo de un día (fecha de Montevideo). Para verlo antes: bertha.uy/?saludo=1
 try {
   var hoyMvd = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Montevideo' }).format(new Date());
-  if (hoyMvd === '2026-10-17' || /[?&]saludo=1/.test(location.search)) document.getElementById('saludo').hidden = false;
+  if (hoyMvd === '2026-12-19' || /[?&]saludo=1/.test(location.search)) document.getElementById('saludo').hidden = false;
 } catch (e) {}
 </script>
 
@@ -529,6 +529,8 @@ try {
   var NOMBRES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   // Días especiales cerrados (AAAA-MM-DD → motivo). Agregar acá feriados o cierres puntuales.
   var CERRADO = { '2026-10-17': 'Día del Panadero' };
+  // Días con horario distinto (AAAA-MM-DD → [abre, cierra] en minutos).
+  var ESPECIAL = { '2026-12-19': [540, 1080] };
 
   function horaMontevideo() {
     var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Montevideo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
@@ -541,7 +543,7 @@ try {
     var d = new Date(fecha + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
     return d.toISOString().slice(0, 10);
   }
-  function horarioDe(fecha, dia) { return CERRADO[fecha] ? null : HORARIO[dia]; }
+  function horarioDe(fecha, dia) { return CERRADO[fecha] ? null : (ESPECIAL[fecha] || HORARIO[dia]); }
   function hhmm(m) { return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
 
   function actualizarCartel() {
