@@ -253,9 +253,9 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.08; font-weight: 700
 .mayoristas .bajada { color: var(--texto); }
 .pasos { background: var(--salvia); color: var(--tinta); border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 20px; }
 .pasos ol { list-style: none; padding: 0; counter-reset: paso; display: flex; flex-direction: column; gap: 16px; }
-.pasos li { counter-increment: paso; display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; color: var(--texto); }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: center; color: var(--texto); }
 .pasos li::before { content: counter(paso); width: 36px; height: 36px; border-radius: 50%; background: var(--trigo); color: var(--tinta); display: grid; place-items: center; font-weight: 600; font-size: 15px; }
-.pasos li span { padding-top: 5px; }
+.pasos li span { padding: 0; }
 @media (max-width: 860px) {
   .mayoristas { padding-block: 72px; }
   .mayoristas .contenedor { grid-template-columns: 1fr; gap: 36px; }
