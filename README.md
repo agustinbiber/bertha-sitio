@@ -38,4 +38,4 @@ Dominio (pendiente):
 ## Marca (desde 19/12/2026)
 
 Logo «Bertha · Pan y Café»: `img/logo.svg` (fondo claro), `img/logo-claro.svg` (fondo oscuro) y `img/taza.svg` (solo la taza, para portada, encabezado e íconos).
-Colores: marrón `#46190A`, trigo `#D1AC7C`, crema `#F7F1E7`. Criterio (Agustín 19/12): fondos claros (crema, trigo claro `#EFE1CB`) y letras oscuras; el marrón va en textos y el logo, no como fondo de bloques ni botones (los botones van en trigo con letra marrón). En `estilos.css` las variables conservan los nombres viejos (`--oliva-osc` = marrón, `--salvia` = crema).
+Colores: marrón `#46190A`, trigo `#D1AC7C`, crema `#F7F1E7`. En `estilos.css` las variables conservan los nombres viejos (`--oliva-osc` = marrón, `--salvia` = crema).
