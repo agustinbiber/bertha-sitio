@@ -61,12 +61,12 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<p class="saludo" id="saludo" hidden><strong>Hoy cerramos a las 18 h.</strong> <span>Nos juntamos a festejar el fin de año con todo el equipo de Bertha. ¡Gracias por acompañarnos!</span></p>
+<p class="saludo" id="saludo" hidden><strong>Cerramos el viernes 1 y el sábado 2 de enero.</strong></p>
 <script>
-// Saludo de un día (fecha de Montevideo). Para verlo antes: bertha.uy/?saludo=1
+// Aviso con vencimiento (fecha de Montevideo): se ve hasta el 2/1 inclusive y el 3/1 ya no sale. Para verlo igual: bertha.uy/?saludo=1
 try {
   var hoyMvd = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Montevideo' }).format(new Date());
-  if (hoyMvd === '2026-12-19' || /[?&]saludo=1/.test(location.search)) document.getElementById('saludo').hidden = false;
+  if ((hoyMvd >= '2026-12-26' && hoyMvd <= '2027-01-02') || /[?&]saludo=1/.test(location.search)) document.getElementById('saludo').hidden = false;
 } catch (e) {}
 </script>
 
@@ -529,7 +529,7 @@ try {
   var HORARIO = { 1: [480, 1200], 2: [480, 1200], 3: [480, 1200], 4: [480, 1200], 5: [480, 1200], 6: [540, 1200] };
   var NOMBRES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   // Días especiales cerrados (AAAA-MM-DD → motivo). Agregar acá feriados o cierres puntuales.
-  var CERRADO = { '2026-10-17': 'Día del Panadero' };
+  var CERRADO = { '2026-10-17': 'Día del Panadero', '2027-01-01': 'Año Nuevo', '2027-01-02': 'Año Nuevo' };
   // Días con horario distinto (AAAA-MM-DD → [abre, cierra] en minutos).
   var ESPECIAL = { '2026-12-19': [540, 1080] };
 
@@ -570,7 +570,7 @@ try {
 
   function avisoCierres() {
     var aviso = document.getElementById('aviso'), ahora = horaMontevideo();
-    if (!aviso) return;
+    if (!aviso || !document.getElementById('saludo').hidden) return;  // con la banda de arriba alcanza
     for (var i = 0; i <= 7; i++) {
       var f = sumarDias(ahora.fecha, i), d = (ahora.dia + i) % 7;
       if (CERRADO[f] && HORARIO[d]) {
